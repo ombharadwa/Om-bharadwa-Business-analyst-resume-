@@ -1,28 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html ="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Om Bharadwa — Business Analyst & Founder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <meta name="description" content="Business Analyst with 3+ years across AI systems, e-Governance, Healthcare IT and Life Sciences. Founder of Clarivex.AI." />
+  <meta property="og:title" content="Om Bharadwa — Business Analyst & Founder" />
+  <meta property="og:description" content="Translating complex business needs into scalable digital solutions across AI, e-Governance, Healthcare IT, and FinTech." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0F" />
+  <link rel="preconneclangt" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:       #0A0A0F;
-      --surface:  #111118;
-      --card:     #14141C;
-      --border:   #222230;
-      --gold:     #C9A84C;
-      --gold-dim: #8A6E2F;
-      --text:     #F0EDE8;
-      --muted:    #888799;
-      --faint:    #32324A;
+      --bg:        #09090E;
+      --surface:   #0F0F17;
+      --card:      #13131C;
+      --border:    #1E1E2E;
+      --gold:      #C8A84B;
+      --gold-light:#E2C97E;
+      --gold-dim:  #7A612A;
+      --text:      #EEEAE3;
+      --muted:     #7E8099;
+      --faint:     #2A2A40;
+      --radius:    0px;
     }
 
     html { scroll-behavior: smooth; }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -30,385 +38,776 @@
       font-weight: 300;
       line-height: 1.7;
       overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 1000;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+    }
+
+    /* ── PRELOADER ── */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+    .preloader-inner { text-align: center; }
+    .preloader-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      overflow: hidden;
+    }
+    .preloader-name span {
+      display: inline-block;
+      transform: translateY(110%);
+      animation: preload-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .preloader-name span:nth-child(2) { animation-delay: 0.08s; }
+    .preloader-name span:nth-child(3) { animation-delay: 0.16s; }
+    .preloader-bar {
+      height: 1px; background: var(--faint); margin-top: 18px; position: relative; overflow: hidden;
+    }
+    .preloader-bar::after {
+      content: ''; position: absolute; left: -100%; top: 0; height: 100%;
+      width: 100%; background: var(--gold);
+      animation: preload-bar 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.3s;
+    }
+    @keyframes preload-rise { to { transform: translateY(0); } }
+    @keyframes preload-bar  { to { left: 0; } }
+
+    /* ── CUSTOM CURSOR ── */
+    #cursor-dot {
+      position: fixed; top: 0; left: 0; z-index: 9000;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 0.15s, height 0.15s, background 0.15s;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0; z-index: 8999;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(200,168,75,0.45);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s linear, width 0.25s, height 0.25s, border-color 0.25s;
+    }
+    body.cursor-hover #cursor-dot  { width: 10px; height: 10px; background: var(--gold-light); }
+    body.cursor-hover #cursor-ring { width: 48px; height: 48px; border-color: rgba(200,168,75,0.25); }
+
+    /* ── SCROLL PROGRESS ── */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 9998;
+      height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-light));
+      transition: width 0.1s linear;
     }
 
     /* ── NAV ── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 20px 60px;
-      background: rgba(10,10,15,0.88);
-      backdrop-filter: blur(16px);
+      padding: 22px 64px;
+      background: rgba(9,9,14,0);
+      backdrop-filter: blur(0px);
       border-bottom: 1px solid transparent;
-      transition: border-color 0.3s;
+      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s, padding 0.3s;
     }
-    nav.scrolled { border-bottom-color: var(--border); }
+    nav.scrolled {
+      background: rgba(9,9,14,0.94);
+      backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+      padding-top: 16px; padding-bottom: 16px;
+    }
     .nav-logo {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem; font-weight: 400; letter-spacing: 0.03em;
+      font-size: 1.35rem; font-weight: 400; letter-spacing: 0.04em;
       color: var(--text); text-decoration: none;
+      display: flex; align-items: center; gap: 2px;
     }
-    .nav-logo span { color: var(--gold); }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-logo-dot { color: var(--gold); font-size: 1.6rem; line-height: 0; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
     .nav-links a {
       color: var(--muted); text-decoration: none;
-      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
-      transition: color 0.2s;
+      font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: color 0.2s; position: relative; padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
     }
     .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.active { color: var(--text); }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 6px; cursor: none;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 1px; background: var(--muted);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.2s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none; position: fixed; inset: 0;
+      background: rgba(9,9,14,0.98); backdrop-filter: blur(24px);
+      z-index: 490; flex-direction: column;
+      align-items: center; justify-content: center; gap: 40px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--muted); text-decoration: none;
+      font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 300;
+      letter-spacing: 0.06em; transition: color 0.2s;
+    }
+    .nav-mobile a:hover { color: var(--gold); }
 
     /* ── HERO ── */
     #hero {
       min-height: 100vh;
       display: flex; flex-direction: column; justify-content: center;
-      padding: 0 60px; position: relative; overflow: hidden;
+      padding: 0 64px 0; position: relative; overflow: hidden;
     }
     .hero-grid {
       position: absolute; inset: 0;
-      background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 72px 72px; opacity: 0.14; pointer-events: none;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.1; pointer-events: none;
+      will-change: transform;
     }
     .hero-glow {
-      position: absolute; width: 700px; height: 700px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 68%);
-      top: 50%; left: 55%; transform: translate(-50%, -50%); pointer-events: none;
+      position: absolute; width: 900px; height: 900px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,168,75,0.055) 0%, transparent 65%);
+      top: 40%; left: 60%; transform: translate(-50%, -50%);
+      pointer-events: none;
     }
+    .hero-glow-2 {
+      position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(100,80,200,0.04) 0%, transparent 65%);
+      top: 70%; left: 20%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
     .hero-eyebrow {
-      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 26px; position: relative;
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 28px;
+    }
+    .hero-eyebrow-line {
+      display: block; width: 32px; height: 1px; background: var(--gold-dim);
     }
     .hero-name {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
-      font-size: clamp(4.2rem, 9vw, 9.5rem);
-      line-height: 0.93; color: var(--text);
+      font-size: clamp(4rem, 9.5vw, 10rem);
+      line-height: 0.9; color: var(--text);
       position: relative; display: inline-block;
+      letter-spacing: -0.01em;
     }
-    .hero-name::after {
-      content: ''; display: block; height: 2px;
-      background: linear-gradient(90deg, var(--gold), transparent);
-      width: 0; margin-top: 18px;
-      animation: ul-in 1.4s cubic-bezier(0.22,1,0.36,1) forwards 0.5s;
+    .hero-name-under {
+      display: block; height: 1px; margin-top: 20px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dim) 60%, transparent 100%);
+      width: 0;
+      animation: ul-in 1.6s cubic-bezier(0.22,1,0.36,1) forwards 0.6s;
     }
     @keyframes ul-in { to { width: 100%; } }
+
     .hero-title {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic; font-weight: 300;
-      font-size: clamp(1.1rem, 2.2vw, 1.8rem);
-      color: var(--muted); margin-top: 26px; margin-bottom: 16px;
+      font-size: clamp(1rem, 2vw, 1.65rem);
+      color: var(--muted); margin-top: 28px; margin-bottom: 10px;
+      min-height: 2em;
     }
+    .typewriter-cursor {
+      display: inline-block; width: 2px; height: 0.85em;
+      background: var(--gold); margin-left: 3px;
+      vertical-align: middle;
+      animation: cur-blink 1.1s step-end infinite;
+    }
+    @keyframes cur-blink { 50% { opacity: 0; } }
+
     .hero-bio {
-      max-width: 540px; font-size: 0.9rem;
-      color: var(--muted); line-height: 1.9; margin-bottom: 42px;
+      max-width: 520px; font-size: 0.88rem;
+      color: var(--muted); line-height: 1.95; margin-top: 18px; margin-bottom: 44px;
     }
     .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero-meta {
-      display: flex; gap: 28px; margin-top: 52px;
-      padding-top: 32px; border-top: 1px solid var(--border);
+
+    /* Stats */
+    .hero-stats {
+      display: flex; gap: 0; margin-top: 60px;
+      padding-top: 36px; border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
-    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
-    .hero-meta-label {
-      font-size: 0.62rem; letter-spacing: 0.16em;
+    .hero-stat {
+      flex: 1; min-width: 120px; padding: 0 28px 0 0;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .hero-stat:first-child { padding-left: 0; }
+    .hero-stat:last-child { border-right: none; padding-right: 0; }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 300;
+      color: var(--gold); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.6rem; letter-spacing: 0.16em;
       text-transform: uppercase; color: var(--faint);
     }
-    .hero-meta-value { font-size: 0.82rem; color: var(--muted); }
 
     /* ── BUTTONS ── */
     .btn-primary {
-      padding: 12px 30px; background: var(--gold); color: #0A0A0F;
-      font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase; border: none;
-      cursor: pointer; text-decoration: none; display: inline-block;
-      transition: opacity 0.2s, transform 0.2s;
+      padding: 13px 34px; background: var(--gold); color: #09090E;
+      font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; border: none;
+      cursor: none; text-decoration: none; display: inline-block;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.4,0,0.2,1);
     }
-    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.12);
+      transform: translateX(-105%) skewX(-12deg);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .btn-primary:hover::before { transform: translateX(105%) skewX(-12deg); }
+    .btn-primary:hover { transform: translateY(-2px); }
+
     .btn-outline {
-      padding: 12px 30px; background: transparent; color: var(--text);
-      font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      border: 1px solid var(--border); cursor: pointer;
+      padding: 13px 34px; background: transparent; color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid var(--border); cursor: none;
       text-decoration: none; display: inline-block;
-      transition: border-color 0.2s, color 0.2s;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
     }
-    .btn-outline:hover { border-color: var(--gold-dim); color: var(--gold); }
+    .btn-outline:hover { border-color: var(--gold-dim); color: var(--gold); transform: translateY(-2px); }
 
     /* ── SECTION BASE ── */
-    section { padding: 100px 60px; }
+    section { padding: 110px 64px; }
     .section-label {
-      font-size: 0.65rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.62rem; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 20px; height: 1px; background: var(--gold-dim);
     }
     .section-heading {
       font-family: 'Cormorant Garamond', serif; font-weight: 300;
-      font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; margin-bottom: 52px;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.05; margin-bottom: 60px;
     }
     .divider { width: 100%; height: 1px; background: var(--border); }
 
     /* ── EXPERIENCE ── */
     #experience { background: var(--surface); }
-    .timeline { display: flex; flex-direction: column; }
+    .timeline { display: flex; flex-direction: column; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 199px; top: 0; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, transparent, var(--border) 10%, var(--border) 90%, transparent);
+    }
     .timeline-item {
       display: grid; grid-template-columns: 200px 1fr;
-      gap: 48px; padding: 44px 0;
+      gap: 56px; padding: 52px 0;
       border-bottom: 1px solid var(--border);
+      position: relative;
     }
+    .timeline-item::before {
+      content: ''; position: absolute;
+      left: 193px; top: 60px;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--bg); border: 1px solid var(--gold-dim);
+      z-index: 1;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .timeline-item:hover::before { background: var(--gold-dim); border-color: var(--gold); }
     .timeline-item:last-child { border-bottom: none; }
-    .timeline-meta { padding-top: 3px; }
+    .timeline-meta { padding-top: 4px; }
     .timeline-period {
-      font-size: 0.72rem; letter-spacing: 0.06em;
-      color: var(--gold); margin-bottom: 5px;
+      font-size: 0.7rem; letter-spacing: 0.08em;
+      color: var(--gold); margin-bottom: 6px;
     }
-    .timeline-company { font-size: 0.78rem; color: var(--muted); }
-    .timeline-location { font-size: 0.72rem; color: var(--faint); margin-top: 3px; }
+    .timeline-company { font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+    .timeline-location { font-size: 0.7rem; color: var(--faint); margin-top: 4px; }
+    .timeline-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 12px; font-size: 0.58rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 4px 9px;
+      border: 1px solid var(--gold-dim); color: var(--gold);
+    }
+    .timeline-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: pulse-dot 2s ease infinite; }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.6); }
+    }
     .timeline-role {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem; font-weight: 400; margin-bottom: 14px;
+      font-size: 1.65rem; font-weight: 400; margin-bottom: 16px; line-height: 1.2;
     }
-    .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .timeline-bullets li {
-      font-size: 0.85rem; color: var(--muted); line-height: 1.75;
-      padding-left: 16px; position: relative;
+      font-size: 0.84rem; color: var(--muted); line-height: 1.78;
+      padding-left: 18px; position: relative;
     }
     .timeline-bullets li::before {
-      content: '—'; position: absolute; left: 0; color: var(--gold-dim);
-      font-size: 0.7rem; top: 5px;
+      content: ''; position: absolute; left: 0; top: 10px;
+      width: 6px; height: 1px; background: var(--gold-dim);
     }
-    .timeline-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
     .tag {
-      font-size: 0.65rem; letter-spacing: 0.07em; text-transform: uppercase;
-      padding: 4px 10px; border: 1px solid var(--faint); color: var(--muted);
+      font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 11px; border: 1px solid var(--faint); color: var(--faint);
+      transition: border-color 0.2s, color 0.2s;
     }
+    .tag:hover { border-color: var(--gold-dim); color: var(--muted); }
 
     /* ── ACHIEVEMENTS ── */
-    #achievements { padding: 100px 60px; }
+    #achievements { padding: 110px 64px; }
     .ach-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 1px; background: var(--border);
     }
     .ach-card {
-      background: var(--bg); padding: 36px 32px;
+      background: var(--bg); padding: 44px 38px;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
     }
-    .ach-icon { font-size: 1.4rem; margin-bottom: 14px; }
+    .ach-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(200,168,75,0.04) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .ach-card:hover { background: #0D0D14; }
+    .ach-card:hover::before { opacity: 1; }
+    .ach-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem; font-weight: 300; color: var(--gold);
+      line-height: 1; margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
     .ach-title {
-      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 10px;
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text); margin-bottom: 12px; font-weight: 500;
     }
-    .ach-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.75; }
+    .ach-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.8; }
+    .ach-card-num {
+      position: absolute; bottom: 16px; right: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; font-weight: 300; color: var(--faint);
+      line-height: 1; opacity: 0.4; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .ach-card:hover .ach-card-num { opacity: 0.6; }
+
+    /* ── MARQUEE SKILLS STRIP ── */
+    #skills-strip {
+      padding: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      overflow: hidden; background: var(--surface);
+    }
+    .marquee-track {
+      display: flex; align-items: center; gap: 0;
+      animation: marquee 35s linear infinite;
+      white-space: nowrap; width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 0;
+      padding: 18px 0;
+    }
+    .marquee-text {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); padding: 0 28px;
+      transition: color 0.2s;
+    }
+    .marquee-text:hover { color: var(--gold); }
+    .marquee-sep {
+      color: var(--gold-dim); font-size: 0.5rem;
+    }
 
     /* ── PROJECTS ── */
-    #projects { background: var(--surface); }
+    #projects { background: var(--surface); padding: 110px 64px; }
     .projects-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 1px; background: var(--border);
     }
     .project-card {
-      background: var(--card); padding: 38px;
-      transition: background 0.2s; cursor: default;
+      background: var(--card); padding: 44px;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: background 0.25s;
     }
-    .project-card:hover { background: #1A1A26; }
+    .project-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .project-card:hover { background: #161622; }
+    .project-card:hover::after { width: 100%; }
     .project-num {
-      font-size: 0.6rem; letter-spacing: 0.18em;
-      color: var(--faint); margin-bottom: 24px;
+      font-size: 0.58rem; letter-spacing: 0.2em;
+      color: var(--faint); margin-bottom: 28px;
+    }
+    .project-domain-tag {
+      display: inline-block; margin-bottom: 14px;
+      font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold-dim); border: 1px solid var(--gold-dim);
+      padding: 3px 9px;
     }
     .project-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem; font-weight: 400; margin-bottom: 12px;
+      font-size: 1.55rem; font-weight: 400; margin-bottom: 14px; line-height: 1.2;
     }
-    .project-desc {
-      font-size: 0.83rem; color: var(--muted); line-height: 1.78;
+    .project-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.82; flex: 1; }
+    .project-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 24px; flex-wrap: wrap; gap: 8px;
     }
     .project-badge {
-      display: inline-block; margin-top: 18px;
-      font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
       padding: 4px 10px; border: 1px solid var(--gold-dim); color: var(--gold);
     }
+    .project-company { font-size: 0.65rem; color: var(--faint); letter-spacing: 0.06em; }
 
-    /* ── SKILLS ── */
-    #skills { padding: 100px 60px; }
+    /* ── SKILLS DEEP ── */
+    #skills { padding: 110px 64px; }
+    .skills-tabs {
+      display: flex; flex-wrap: wrap; gap: 0;
+      border-bottom: 1px solid var(--border); margin-bottom: 48px;
+    }
+    .skills-tab {
+      padding: 11px 22px; cursor: none; background: none; border: none;
+      font-family: 'Inter', sans-serif; font-size: 0.68rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .skills-tab:hover { color: var(--text); }
+    .skills-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .skills-panel { display: none; }
+    .skills-panel.active { display: block; }
     .skills-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 44px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 48px;
     }
     .skill-group-title {
-      font-size: 0.67rem; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 16px;
+      font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
     }
-    .skill-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
-      font-size: 0.76rem; padding: 6px 13px;
+      font-size: 0.74rem; padding: 7px 14px;
       background: var(--surface); border: 1px solid var(--border);
-      color: var(--muted); transition: border-color 0.2s, color 0.2s;
+      color: var(--muted); transition: border-color 0.2s, color 0.2s, background 0.2s;
+      cursor: default;
     }
-    .chip:hover { border-color: var(--gold-dim); color: var(--text); }
+    .chip:hover { border-color: var(--gold-dim); color: var(--text); background: var(--card); }
 
-    /* ── EDUCATION & CERTS ── */
-    #education { background: var(--surface); padding: 100px 60px; }
-    .edu-cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
-    .edu-list, .cert-list { display: flex; flex-direction: column; gap: 0; }
+    /* ── EDUCATION ── */
+    #education { background: var(--surface); padding: 110px 64px; }
+    .edu-cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
     .edu-item, .cert-item {
-      padding: 24px 0; border-bottom: 1px solid var(--border);
+      padding: 26px 0; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: start; gap: 16px;
     }
     .edu-item:first-child, .cert-item:first-child { padding-top: 0; }
     .edu-degree {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem; font-weight: 400; margin-bottom: 4px;
+      font-size: 1.18rem; font-weight: 400; margin-bottom: 5px;
     }
-    .edu-school { font-size: 0.8rem; color: var(--muted); }
+    .edu-school { font-size: 0.78rem; color: var(--muted); }
     .edu-year, .cert-year {
-      font-size: 0.72rem; color: var(--gold);
-      letter-spacing: 0.06em; flex-shrink: 0;
+      font-size: 0.7rem; color: var(--gold);
+      letter-spacing: 0.08em; flex-shrink: 0; padding-top: 3px;
     }
-    .cert-name {
-      font-size: 0.85rem; color: var(--text); margin-bottom: 4px; font-weight: 400;
+    .cert-name { font-size: 0.86rem; color: var(--text); margin-bottom: 5px; font-weight: 400; }
+    .cert-issuer { font-size: 0.74rem; color: var(--muted); }
+
+    /* Languages */
+    .languages-strip {
+      grid-column: 1 / -1; margin-top: 20px;
+      padding-top: 48px; border-top: 1px solid var(--border);
     }
-    .cert-issuer { font-size: 0.76rem; color: var(--muted); }
+    .lang-grid { display: flex; gap: 52px; flex-wrap: wrap; margin-top: 24px; }
+    .lang-item { display: flex; flex-direction: column; gap: 10px; min-width: 160px; flex: 1; max-width: 220px; }
+    .lang-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; }
+    .lang-level { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; }
+    .lang-bar { height: 1px; background: var(--faint); position: relative; }
+    .lang-bar-fill {
+      position: absolute; left: 0; top: 0; height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-dim));
+      width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1) 0.2s;
+    }
 
     /* ── RESUME ── */
-    #resume {
-      display: flex; flex-direction: column;
-      align-items: center; text-align: center; padding: 100px 60px;
-    }
+    #resume { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 110px 64px; }
     .resume-box {
-      border: 1px solid var(--border); padding: 64px 72px;
-      max-width: 600px; width: 100%;
+      border: 1px solid var(--border); padding: 72px 80px;
+      max-width: 640px; width: 100%; position: relative; overflow: hidden;
+      transition: border-color 0.3s;
     }
-    .resume-icon { font-size: 2.2rem; margin-bottom: 22px; }
+    .resume-box::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+    .resume-box:hover { border-color: var(--gold-dim); }
+    .resume-icon { font-size: 2.4rem; margin-bottom: 26px; }
     .resume-box h2 {
       font-family: 'Cormorant Garamond', serif; font-weight: 300;
-      font-size: 2.4rem; margin-bottom: 12px;
+      font-size: 2.6rem; margin-bottom: 14px;
     }
     .resume-box p {
-      font-size: 0.86rem; color: var(--muted);
-      margin-bottom: 36px; line-height: 1.85;
+      font-size: 0.85rem; color: var(--muted);
+      margin-bottom: 40px; line-height: 1.9;
     }
     .resume-specs {
-      display: flex; justify-content: center; gap: 32px;
-      margin-bottom: 36px; flex-wrap: wrap;
+      display: flex; justify-content: center; gap: 0;
+      margin-bottom: 40px; border: 1px solid var(--border);
     }
-    .resume-spec { display: flex; flex-direction: column; gap: 4px; align-items: center; }
-    .resume-spec-label {
-      font-size: 0.6rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--faint);
+    .resume-spec {
+      flex: 1; padding: 18px 12px;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 5px; align-items: center;
     }
-    .resume-spec-val { font-size: 0.82rem; color: var(--muted); }
+    .resume-spec:last-child { border-right: none; }
+    .resume-spec-label { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+    .resume-spec-val { font-size: 0.84rem; color: var(--muted); }
 
     /* ── CONTACT ── */
-    #contact { background: var(--surface); padding: 100px 60px; }
-    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .contact-info p { font-size: 0.87rem; color: var(--muted); line-height: 1.85; margin-bottom: 36px; }
-    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    #contact { background: var(--surface); padding: 110px 64px; }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: start; }
+    .contact-info p { font-size: 0.87rem; color: var(--muted); line-height: 1.9; margin-bottom: 40px; }
+    .contact-links { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
     .contact-link {
-      display: flex; align-items: center; gap: 14px;
-      text-decoration: none; color: var(--muted); font-size: 0.83rem;
-      transition: color 0.2s;
+      display: flex; align-items: center; gap: 0;
+      text-decoration: none; color: var(--muted); font-size: 0.82rem;
+      border-bottom: 1px solid var(--border); transition: background 0.2s, color 0.2s;
+      overflow: hidden;
     }
-    .contact-link:hover { color: var(--text); }
+    .contact-link:last-child { border-bottom: none; }
+    .contact-link:hover { background: var(--card); color: var(--text); }
     .contact-link-icon {
-      width: 34px; height: 34px; border: 1px solid var(--border);
+      width: 50px; height: 50px; border-right: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; flex-shrink: 0;
+      font-size: 0.85rem; flex-shrink: 0;
+      color: var(--gold);
     }
-    .contact-form { display: flex; flex-direction: column; gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-label {
-      font-size: 0.65rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--muted);
-    }
+    .contact-link-text { padding: 0 20px; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     .form-input, .form-textarea {
       background: var(--bg); border: 1px solid var(--border);
       color: var(--text); font-family: 'Inter', sans-serif;
-      font-size: 0.87rem; padding: 12px 15px; outline: none; resize: none;
+      font-size: 0.86rem; padding: 13px 16px; outline: none; resize: none;
       transition: border-color 0.2s;
     }
     .form-input:focus, .form-textarea:focus { border-color: var(--gold-dim); }
-    .form-textarea { height: 124px; }
+    .form-textarea { height: 130px; }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed; bottom: 36px; left: 50%; z-index: 9990;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--card); border: 1px solid var(--gold-dim);
+      color: var(--text); padding: 14px 32px;
+      font-size: 0.8rem; letter-spacing: 0.08em;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s, transform 0.35s;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── BACK TO TOP ── */
+    #back-to-top {
+      position: fixed; bottom: 40px; right: 40px; z-index: 400;
+      width: 44px; height: 44px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); cursor: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    #back-to-top.visible { opacity: 1; pointer-events: auto; }
+    #back-to-top:hover { border-color: var(--gold-dim); color: var(--gold); transform: translateY(-3px); }
 
     /* ── FOOTER ── */
     footer {
-      padding: 32px 60px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
+      padding: 36px 64px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
     }
-    .footer-copy { font-size: 0.72rem; color: var(--faint); }
-    .footer-name {
-      font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--muted);
+    .footer-left { display: flex; flex-direction: column; gap: 4px; }
+    .footer-copy { font-size: 0.7rem; color: var(--faint); }
+    .footer-tagline { font-size: 0.68rem; color: var(--faint); letter-spacing: 0.04em; }
+    .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--faint); text-decoration: none; transition: color 0.2s;
     }
+    .footer-links a:hover { color: var(--gold); }
 
     /* ── FADE UP ── */
     .fade-up {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       nav { padding: 16px 24px; }
       .nav-links { display: none; }
-      section, #achievements, #skills, #education, #resume, #contact { padding: 72px 24px; }
-      #hero { padding: 0 24px; }
-      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
-      .edu-cert-grid { grid-template-columns: 1fr; gap: 44px; }
-      .contact-layout { grid-template-columns: 1fr; gap: 48px; }
-      .resume-box { padding: 40px 24px; }
-      footer { flex-direction: column; gap: 8px; text-align: center; }
-      .hero-meta { gap: 18px; }
+      .nav-hamburger { display: flex; }
+      section, #achievements, #skills, #education, #resume, #contact { padding: 80px 24px; }
+      #hero { padding: 100px 24px 60px; min-height: auto; }
+      .hero-stats { gap: 0; }
+      .hero-stat { min-width: 80px; padding: 0 16px 0 0; }
+      .hero-stat:last-child { padding-right: 0; }
+      .timeline::before { display: none; }
+      .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+      .timeline-item::before { display: none; }
+      .ach-grid { grid-template-columns: 1fr 1fr; }
+      .edu-cert-grid { grid-template-columns: 1fr; gap: 48px; }
+      .languages-strip { grid-column: auto; }
+      .contact-layout { grid-template-columns: 1fr; gap: 52px; }
+      .resume-box { padding: 44px 28px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+      .footer-links { justify-content: center; }
+      #back-to-top { bottom: 20px; right: 20px; }
+    }
+    @media (max-width: 560px) {
+      .ach-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero-stat { border-right: none; padding: 8px 0; }
+      .hero-stats { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-name::after { animation: none; width: 100%; }
+      .hero-name-under { animation: none; width: 100%; }
       .fade-up { opacity: 1; transform: none; transition: none; }
+      .marquee-track { animation: none; }
+      #cursor-dot, #cursor-ring { display: none; }
+      body { cursor: auto; }
+      .btn-primary, .btn-outline { cursor: pointer; }
+      .skills-tab, .nav-hamburger, #back-to-top { cursor: pointer; }
     }
   </style>
 </head>
 <body>
 
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-name">
+      <span>Om</span> <span>&nbsp;</span><span>Bharadwa</span>
+    </div>
+    <div class="preloader-bar"></div>
+  </div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
 <!-- NAV -->
 <nav id="main-nav">
-  <a href="#hero" class="nav-logo">Om<span>.</span></a>
+  <a href="#hero" class="nav-logo">Om<span class="nav-logo-dot">.</span></a>
   <ul class="nav-links">
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Impact</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#resume">Resume</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE NAV -->
+<div class="nav-mobile" id="mobile-menu">
+  <a href="#experience" class="mobile-link">Experience</a>
+  <a href="#achievements" class="mobile-link">Impact</a>
+  <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#skills" class="mobile-link">Skills</a>
+  <a href="#education" class="mobile-link">Education</a>
+  <a href="#resume" class="mobile-link">Resume</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-grid"></div>
+  <div class="hero-grid" id="hero-grid"></div>
   <div class="hero-glow"></div>
-  <p class="hero-eyebrow">Business Analyst · Founder · Builder</p>
-  <h1 class="hero-name">Om Bharadwa</h1>
-  <p class="hero-title">Founder & CEO, Clarivex.AI &nbsp;·&nbsp; Business Analyst</p>
-  <p class="hero-bio">
-    3+ years bridging global stakeholders and engineering teams — translating complex 
-    business needs into structured specifications, data-driven solutions, and products 
-    that actually ship. Now building Clarivex.AI from the ground up.
-  </p>
-  <div class="hero-ctas">
-    <a href="#contact" class="btn-primary">Get in Touch</a>
-    <a href="#resume" class="btn-outline">Download Resume</a>
-  </div>
-  <div class="hero-meta">
-    <div class="hero-meta-item">
-      <span class="hero-meta-label">Location</span>
-      <span class="hero-meta-value">Ahmedabad, Gujarat</span>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      <span id="typewriter"></span><span class="typewriter-cursor"></span>
+    </p>
+    <h1 class="hero-name">
+      Om Bharadwa
+      <span class="hero-name-under"></span>
+    </h1>
+    <p class="hero-title">Business Analyst · Digital Transformation · AI Product Engineering</p>
+    <p class="hero-bio">
+      3+ years translating complex business needs into scalable digital solutions across
+      AI systems, e-Governance portals, Healthcare IT, FinTech, and Mobile Applications —
+      from discovery workshops to UAT and go-live. Leading AI integration at Silver Technologies
+      and building Clarivex.AI.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#resume" class="btn-outline">Download Resume</a>
     </div>
-    <div class="hero-meta-item">
-      <span class="hero-meta-label">Experience</span>
-      <span class="hero-meta-value">3+ Years</span>
-    </div>
-    <div class="hero-meta-item">
-      <span class="hero-meta-label">Domain</span>
-      <span class="hero-meta-value">Healthcare IT · Life Sciences · AI</span>
-    </div>
-    <div class="hero-meta-item">
-      <span class="hero-meta-label">Email</span>
-      <span class="hero-meta-value">ombharadwa1336@gmail.com</span>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="3" data-suffix="+">0</span>
+        <span class="hero-stat-label">Years Experience</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="15" data-suffix="+">0</span>
+        <span class="hero-stat-label">BRDs Delivered</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="40" data-suffix="%">0</span>
+        <span class="hero-stat-label">Defect Reduction</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="4">0</span>
+        <span class="hero-stat-label">Zero-Defect Go-lives</span>
+      </div>
     </div>
   </div>
 </section>
@@ -423,19 +822,47 @@
 
     <div class="timeline-item fade-up">
       <div class="timeline-meta">
+        <p class="timeline-period">Apr 2026 — Present</p>
+        <p class="timeline-company">Silver Technologies Pvt. Ltd.</p>
+        <p class="timeline-location">Ahmedabad, India</p>
+        <span class="timeline-badge">Current</span>
+      </div>
+      <div>
+        <h3 class="timeline-role">BA – AI Integration &<br>Digital Government Solutions</h3>
+        <ul class="timeline-bullets">
+          <li>Led end-to-end discovery and functional design of AI features — document OCR, intelligent routing, real-time case tracking — integrated into public-sector web portals and Android/iOS apps, cutting manual processing time by ~35%.</li>
+          <li>Ran structured workshops with administrative departments to convert government resolutions (GRs) and SOPs into digital business logic; delivered SRS, FRS, and high-fidelity Figma wireframes covering 50+ application workflows.</li>
+          <li>Partnered with Solution Architects and DBAs to design entity-relationship schemas bridging legacy backends with modern REST API microservice endpoints across web and mobile.</li>
+          <li>Authored cross-platform RTM and orchestrated UAT cycles with 100+ end-users; delivered User Manuals that reduced post-launch defects by 40%.</li>
+          <li>Managed weekly steering committees with department heads, translating technical blockers into business-risk language and ensuring on-time milestone delivery.</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tag">AI / ML</span>
+          <span class="tag">e-Governance</span>
+          <span class="tag">Android / iOS</span>
+          <span class="tag">OCR Automation</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Figma</span>
+          <span class="tag">UAT</span>
+          <span class="tag">RTM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-meta">
         <p class="timeline-period">Jan 2024 — Apr 2026</p>
         <p class="timeline-company">Sarjen Systems Pvt. Ltd.</p>
         <p class="timeline-location">Ahmedabad, India</p>
       </div>
       <div>
-        <h3 class="timeline-role">Business Analyst</h3>
+        <h3 class="timeline-role">BA – Life Sciences &<br>Healthcare IT Enterprise Platforms</h3>
         <ul class="timeline-bullets">
-          <li>Gathered and analyzed complex requirements for enterprise Life Sciences and Healthcare IT platforms; translated high-level needs into Epics, Feature Maps, and BDD-structured user stories.</li>
-          <li>Authored comprehensive BRDs, FRDs, and SRS documents; designed high-fidelity wireframes in Figma and mapped API/data integrations between distributed modules.</li>
-          <li>Used SQL to audit backend reporting logic, perform cross-system data mapping, validate stored procedures, and troubleshoot data anomalies.</li>
-          <li>Documented end-to-end workflows for regulated modules — audit trails, e-signatures, document control — ensuring compliance with 21 CFR Part 11 and GAMP 5.</li>
-          <li>Led UAT cycles, institutionalized RTM usage, and managed cross-functional defect triage pipelines in JIRA.</li>
-          <li>Conducted product demos, technical walkthroughs, and gap analysis presentations for international clients; drafted SoWs and effort estimations to accelerate pre-sales.</li>
+          <li>Gathered and structured requirements for LIMS, QMS, and Clinical Trial Management platforms; ensured all documentation met 21 CFR Part 11 and GAMP 5 validation standards.</li>
+          <li>Delivered 15+ exhaustive BRDs and SRS blueprints; engineered interactive Figma prototypes modeling deep UI/UX workflows and REST API microservice connectivity for global Life Sciences clients.</li>
+          <li>Leveraged advanced SQL (joins, subqueries, stored procedures) to audit backend reporting flows, validate data structures, and resolve anomalies — reducing data defects by 30%.</li>
+          <li>Translated client briefs into prioritised Epics, Feature Maps, and BDD/Gherkin user stories; managed JIRA backlogs with distributed engineering teams across India and the US.</li>
+          <li>Built strategic SoWs and participated in technical showcases contributing to 3 new contract wins.</li>
         </ul>
         <div class="timeline-tags">
           <span class="tag">BRD / FRD / SRS</span>
@@ -454,14 +881,14 @@
       <div class="timeline-meta">
         <p class="timeline-period">Jan 2023 — Dec 2023</p>
         <p class="timeline-company">Prof-Cess</p>
-        <p class="timeline-location">Distributed Team (5)</p>
+        <p class="timeline-location">Distributed Team</p>
       </div>
       <div>
         <h3 class="timeline-role">Business Analyst</h3>
         <ul class="timeline-bullets">
-          <li>Collaborated with senior analysts across locations to synthesize initial business workflows and user journeys.</li>
-          <li>Drafted functional documentation, process flows, and standardized UAT test scenarios via unified cloud documentation platforms.</li>
-          <li>Participated in discovery sessions to identify operational process gaps and recommend digital improvements.</li>
+          <li>Collaborated across multi-geography Agile teams to discover, capture, and map multi-tier application workflows, user journeys, and platform screen layouts.</li>
+          <li>Drafted functional flow specifications, digital wireframes, and UAT mock test scenarios ensuring traceability from requirement to test.</li>
+          <li>Analysed live application architectures to trace performance bottlenecks; produced optimisation proposals that improved page-load response and UI consistency.</li>
         </ul>
         <div class="timeline-tags">
           <span class="tag">Process Mapping</span>
@@ -477,6 +904,7 @@
         <p class="timeline-period">2024 — Present</p>
         <p class="timeline-company">Clarivex.AI</p>
         <p class="timeline-location">Ahmedabad, India</p>
+        <span class="timeline-badge">Founder</span>
       </div>
       <div>
         <h3 class="timeline-role">Founder & CEO</h3>
@@ -506,62 +934,141 @@
   <h2 class="section-heading fade-up">Key Achievements</h2>
   <div class="ach-grid">
     <div class="ach-card fade-up">
-      <div class="ach-icon">📐</div>
-      <p class="ach-title">Global Standardization</p>
-      <p class="ach-desc">Engineered BRD/FRD templates adopted across global projects, significantly reducing cross-team rework and communication gaps.</p>
+      <div class="ach-num" data-counter="25" data-suffix="%">0%</div>
+      <p class="ach-title">Rework Reduction</p>
+      <p class="ach-desc">Engineered modular BRD/FRD blueprints adopted as standard templates across multinational delivery teams, slashing requirement-rework cycles by 25%.</p>
+      <div class="ach-card-num">01</div>
     </div>
     <div class="ach-card fade-up">
-      <div class="ach-icon">⚡</div>
-      <p class="ach-title">20–30% Efficiency Gains</p>
-      <p class="ach-desc">Uncovered critical workflow discrepancies in core product modules, driving a 20–30% reduction in manual effort for enterprise clients.</p>
+      <div class="ach-num" data-counter="35" data-suffix="%">0%</div>
+      <p class="ach-title">Operational Acceleration</p>
+      <p class="ach-desc">Resolved critical navigation and structural friction points in enterprise modules, resulting in 20–35% measurable improvement in end-user process efficiency.</p>
+      <div class="ach-card-num">02</div>
     </div>
     <div class="ach-card fade-up">
-      <div class="ach-icon">🧪</div>
-      <p class="ach-title">Testing Infrastructure</p>
-      <p class="ach-desc">Upgraded UAT efficiency by introducing standardized digital test case scenarios and strict RTM traceability metrics.</p>
+      <div class="ach-num">4×</div>
+      <p class="ach-title">Zero-Leakage UAT Rollouts</p>
+      <p class="ach-desc">Overhauled manual QA cycles by embedding RTM frameworks and digital test metrics, achieving zero post-go-live critical-defect incidents across 4 consecutive launches.</p>
+      <div class="ach-card-num">03</div>
     </div>
     <div class="ach-card fade-up">
-      <div class="ach-icon">🗄️</div>
-      <p class="ach-title">Data Accuracy</p>
-      <p class="ach-desc">Optimized backend reporting logic, improving system data accuracy and reducing database query load times across production systems.</p>
+      <div class="ach-num" data-counter="3">0</div>
+      <p class="ach-title">Pre-Sales Deal Closures</p>
+      <p class="ach-desc">Supported 3 successful deal closures by authoring compelling SoWs and delivering technical showcase presentations to enterprise-level stakeholders.</p>
+      <div class="ach-card-num">04</div>
+    </div>
+    <div class="ach-card fade-up">
+      <div class="ach-num" data-counter="30" data-suffix="%">0%</div>
+      <p class="ach-title">Data Defect Reduction</p>
+      <p class="ach-desc">Advanced SQL auditing of backend reporting flows — joins, subqueries, stored procedures — resolved systemic anomalies, cutting data defects by 30%.</p>
+      <div class="ach-card-num">05</div>
+    </div>
+    <div class="ach-card fade-up">
+      <div class="ach-num">✓</div>
+      <p class="ach-title">Compliance-Ready Docs</p>
+      <p class="ach-desc">Delivered 21 CFR Part 11 and GAMP 5-compliant audit trails and validation documents for Healthcare IT platforms serving global pharmaceutical clients.</p>
+      <div class="ach-card-num">06</div>
     </div>
   </div>
 </section>
+
+<!-- SKILLS MARQUEE STRIP -->
+<div id="skills-strip">
+  <div class="marquee-track">
+    <!-- set 1 -->
+    <span class="marquee-item"><span class="marquee-text">Business Requirements</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Agile / Scrum</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">SQL & Data Mapping</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">21 CFR Part 11</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Figma Prototyping</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">e-Governance Portals</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">UAT & RTM</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">REST API Docs</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">AI Product Engineering</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">JIRA & Confluence</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Power BI</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Healthcare IT / LIMS</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">BDD / Gherkin</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Stakeholder Management</span><span class="marquee-sep">◆</span></span>
+    <!-- set 2 (duplicate for seamless loop) -->
+    <span class="marquee-item"><span class="marquee-text">Business Requirements</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Agile / Scrum</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">SQL & Data Mapping</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">21 CFR Part 11</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Figma Prototyping</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">e-Governance Portals</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">UAT & RTM</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">REST API Docs</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">AI Product Engineering</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">JIRA & Confluence</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Power BI</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Healthcare IT / LIMS</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">BDD / Gherkin</span><span class="marquee-sep">◆</span></span>
+    <span class="marquee-item"><span class="marquee-text">Stakeholder Management</span><span class="marquee-sep">◆</span></span>
+  </div>
+</div>
 
 <div class="divider"></div>
 
 <!-- PROJECTS -->
 <section id="projects">
   <p class="section-label fade-up">Portfolio</p>
-  <h2 class="section-heading fade-up">Projects</h2>
+  <h2 class="section-heading fade-up">Notable Projects</h2>
   <div class="projects-grid">
 
     <div class="project-card fade-up">
-      <p class="project-num">01</p>
+      <p class="project-num">01 / 05</p>
+      <span class="project-domain-tag">GovTech · AI</span>
+      <h3 class="project-name">AI-Integrated e-Governance Portal</h3>
+      <p class="project-desc">Led discovery and functional design for an AI-powered citizen services portal handling document OCR, intelligent case routing, and real-time status tracking for 50,000+ monthly users. Designed 50+ workflows spanning web, Android, and iOS platforms.</p>
+      <div class="project-footer">
+        <span class="project-badge">Silver Technologies</span>
+        <span class="project-company">Apr 2026</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <p class="project-num">02 / 05</p>
+      <span class="project-domain-tag">Healthcare IT · Compliance</span>
       <h3 class="project-name">TMS — Training Management System</h3>
-      <p class="project-desc">Mapped end-to-end training and induction workflows for SOP-based digital learning. Verified backend logic for quiz validation, compliance tracking, and reporting modules during production UAT.</p>
-      <span class="project-badge">Healthcare IT</span>
+      <p class="project-desc">Architected functional models for a mobile-responsive, SOP-based compliance training platform. Designed backend processing workflows, role-based access logic, and UI validation schemas aligned with 21 CFR Part 11 electronic records requirements.</p>
+      <div class="project-footer">
+        <span class="project-badge">Sarjen Systems</span>
+        <span class="project-company">2024–2026</span>
+      </div>
     </div>
 
     <div class="project-card fade-up">
-      <p class="project-num">02</p>
+      <p class="project-num">03 / 05</p>
+      <span class="project-domain-tag">Life Sciences · Pharma</span>
       <h3 class="project-name">QEdge — Quality Management System</h3>
-      <p class="project-desc">Documented high-level workflows spanning compliance logic, document version control, and multi-tiered audit flows. Validated automated risk management modules end-to-end.</p>
-      <span class="project-badge">Life Sciences</span>
+      <p class="project-desc">Documented comprehensive quality processing logic, electronic document management lifecycles, multi-tier user access trees, and CAPA workflow automation for a global pharmaceutical client.</p>
+      <div class="project-footer">
+        <span class="project-badge">Sarjen Systems</span>
+        <span class="project-company">2024–2025</span>
+      </div>
     </div>
 
     <div class="project-card fade-up">
-      <p class="project-num">03</p>
+      <p class="project-num">04 / 05</p>
+      <span class="project-domain-tag">Healthcare · Clinical Research</span>
       <h3 class="project-name">BizNet CTM — Clinical Trial Management</h3>
-      <p class="project-desc">Documented enhancement pipelines, verified updated stored procedures via backend SQL, and streamlined operational reporting infrastructure for clinical trial workflows.</p>
-      <span class="project-badge">Clinical / Compliance</span>
+      <p class="project-desc">Mapped core data pipelines and validated complex schemas using advanced SQL; streamlined operational reporting and regulatory submission workflows for multi-site clinical trials.</p>
+      <div class="project-footer">
+        <span class="project-badge">Sarjen Systems</span>
+        <span class="project-company">2024</span>
+      </div>
     </div>
 
     <div class="project-card fade-up">
-      <p class="project-num">04</p>
-      <h3 class="project-name">Clarivex.AI — AI-First Platform</h3>
-      <p class="project-desc">Founded and building an AI-first technology company from the ground up — brand, product, team, and enterprise client pipeline. Tagline: "Clarity Through Intelligence."</p>
-      <span class="project-badge">AI / Startup</span>
+      <p class="project-num">05 / 05</p>
+      <span class="project-domain-tag">AI · Startup</span>
+      <h3 class="project-name">Clarivex.AI — Enterprise AI Platform</h3>
+      <p class="project-desc">Founded and building an AI-first technology company from the ground up — brand identity, product vision, engineering team, and enterprise client pipeline. Tagline: "Clarity Through Intelligence."</p>
+      <div class="project-footer">
+        <span class="project-badge">Founder & CEO</span>
+        <span class="project-company">2024 – Present</span>
+      </div>
     </div>
 
   </div>
@@ -569,81 +1076,262 @@
 
 <div class="divider"></div>
 
-<!-- SKILLS -->
+<!-- SKILLS DEEP -->
 <section id="skills">
   <p class="section-label fade-up">Capabilities</p>
   <h2 class="section-heading fade-up">Skills & Tools</h2>
-  <div class="skills-grid">
 
-    <div class="fade-up">
-      <p class="skill-group-title">Business Analysis</p>
-      <div class="skill-chips">
-        <span class="chip">Requirement Elicitation</span>
-        <span class="chip">BRD / FRD / SRS</span>
-        <span class="chip">User Stories (BDD/Gherkin)</span>
-        <span class="chip">Epic & Feature Mapping</span>
-        <span class="chip">Gap Analysis</span>
-      </div>
-    </div>
-
-    <div class="fade-up">
-      <p class="skill-group-title">Agile & Scrum</p>
-      <div class="skill-chips">
-        <span class="chip">Distributed Scrum</span>
-        <span class="chip">Sprint Planning</span>
-        <span class="chip">Backlog Refinement</span>
-        <span class="chip">Sprint Reviews</span>
-        <span class="chip">Daily Stand-ups</span>
-      </div>
-    </div>
-
-    <div class="fade-up">
-      <p class="skill-group-title">Technical</p>
-      <div class="skill-chips">
-        <span class="chip">SQL</span>
-        <span class="chip">Data Mapping</span>
-        <span class="chip">API Documentation</span>
-        <span class="chip">ERD</span>
-        <span class="chip">Wireframing</span>
-        <span class="chip">Figma</span>
-        <span class="chip">Draw.io</span>
-      </div>
-    </div>
-
-    <div class="fade-up">
-      <p class="skill-group-title">Domain & Compliance</p>
-      <div class="skill-chips">
-        <span class="chip">Healthcare IT</span>
-        <span class="chip">Life Sciences</span>
-        <span class="chip">21 CFR Part 11</span>
-        <span class="chip">GAMP 5</span>
-        <span class="chip">QMS</span>
-      </div>
-    </div>
-
-    <div class="fade-up">
-      <p class="skill-group-title">UAT & QA</p>
-      <div class="skill-chips">
-        <span class="chip">Test Scenarios</span>
-        <span class="chip">Defect Logging</span>
-        <span class="chip">RTM</span>
-        <span class="chip">Stakeholder Sign-off</span>
-      </div>
-    </div>
-
-    <div class="fade-up">
-      <p class="skill-group-title">Tools</p>
-      <div class="skill-chips">
-        <span class="chip">JIRA</span>
-        <span class="chip">Confluence</span>
-        <span class="chip">MS Office</span>
-        <span class="chip">Slack</span>
-        <span class="chip">Teams</span>
-        <span class="chip">Zoom</span>
-      </div>
-    </div>
-
+  <div class="skills-tabs">
+    <button class="skills-tab active" data-tab="all">All</button>
+    <button class="skills-tab" data-tab="ba">BA & Methodology</button>
+    <button class="skills-tab" data-tab="agile">Agile & SDLC</button>
+    <button class="skills-tab" data-tab="tech">Technical & Data</button>
+    <button class="skills-tab" data-tab="domain">Domain & Compliance</button>
+    <button class="skills-tab" data-tab="qa">QA & Testing</button>
+    <button class="skills-tab" data-tab="tools">Tools</button>
   </div>
+
+  <div class="skills-panel active" id="tab-all">
+    <div class="skills-grid">
+      <div class="fade-up">
+        <p class="skill-group-title">BA Core</p>
+        <div class="skill-chips">
+          <span class="chip">BRD / FRD / SRS</span>
+          <span class="chip">User Stories (BDD/Gherkin)</span>
+          <span class="chip">Epic & Feature Mapping</span>
+          <span class="chip">Gap Analysis</span>
+          <span class="chip">Process Architecture</span>
+          <span class="chip">Stakeholder Management</span>
+          <span class="chip">Use Case Modeling</span>
+          <span class="chip">Workshop Facilitation</span>
+          <span class="chip">SWOT / PESTLE</span>
+          <span class="chip">Root Cause Analysis</span>
+          <span class="chip">Cost-Benefit Analysis</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Agile & Delivery</p>
+        <div class="skill-chips">
+          <span class="chip">Agile / Scrum / Kanban</span>
+          <span class="chip">Sprint Planning & Grooming</span>
+          <span class="chip">Product Backlog Management</span>
+          <span class="chip">MoSCoW Prioritisation</span>
+          <span class="chip">PI Planning (SAFe)</span>
+          <span class="chip">Release Planning</span>
+          <span class="chip">Waterfall & Hybrid SDLC</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Technical & Data</p>
+        <div class="skill-chips">
+          <span class="chip">SQL (Adv. Joins, Subqueries)</span>
+          <span class="chip">REST API Documentation</span>
+          <span class="chip">Data Mapping & ERD</span>
+          <span class="chip">DFD</span>
+          <span class="chip">Database Schema Design</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">Wireframing (Figma / Visio)</span>
+          <span class="chip">Postman API Testing</span>
+          <span class="chip">MS Excel (Advanced)</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Domain & Compliance</p>
+        <div class="skill-chips">
+          <span class="chip">AI / ML Product Engineering</span>
+          <span class="chip">e-Governance Portals</span>
+          <span class="chip">Healthcare IT (LIMS/EHR)</span>
+          <span class="chip">Life Sciences</span>
+          <span class="chip">21 CFR Part 11</span>
+          <span class="chip">GAMP 5</span>
+          <span class="chip">FinTech / BFSI</span>
+          <span class="chip">ERP & CRM Systems</span>
+          <span class="chip">SaaS / Cloud Products</span>
+          <span class="chip">IoT & Embedded</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">QA & Testing</p>
+        <div class="skill-chips">
+          <span class="chip">UAT Planning & Execution</span>
+          <span class="chip">RTM</span>
+          <span class="chip">Test Case Design</span>
+          <span class="chip">Functional & Regression</span>
+          <span class="chip">Defect Life Cycle</span>
+          <span class="chip">Smoke & Sanity Testing</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Tools</p>
+        <div class="skill-chips">
+          <span class="chip">JIRA</span>
+          <span class="chip">Confluence</span>
+          <span class="chip">Azure DevOps</span>
+          <span class="chip">Trello</span>
+          <span class="chip">Miro</span>
+          <span class="chip">Notion</span>
+          <span class="chip">SharePoint</span>
+          <span class="chip">MS Teams / Slack</span>
+          <span class="chip">Google Workspace</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="tab-ba">
+    <div class="skills-grid">
+      <div class="fade-up">
+        <p class="skill-group-title">Requirements Engineering</p>
+        <div class="skill-chips">
+          <span class="chip">BRD / FRD / SRS</span>
+          <span class="chip">User Story Writing</span>
+          <span class="chip">BDD / Gherkin</span>
+          <span class="chip">Epics & Feature Mapping</span>
+          <span class="chip">Gap Analysis</span>
+          <span class="chip">Process Architecture</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Strategy & Stakeholders</p>
+        <div class="skill-chips">
+          <span class="chip">Stakeholder Management</span>
+          <span class="chip">Change Management</span>
+          <span class="chip">SWOT / PESTLE Analysis</span>
+          <span class="chip">Root Cause Analysis</span>
+          <span class="chip">Cost-Benefit Analysis</span>
+          <span class="chip">Workshop Facilitation</span>
+          <span class="chip">Use Case Modeling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="tab-agile">
+    <div class="skills-grid">
+      <div class="fade-up">
+        <p class="skill-group-title">Frameworks</p>
+        <div class="skill-chips">
+          <span class="chip">Agile / Scrum</span>
+          <span class="chip">Kanban</span>
+          <span class="chip">Waterfall & Hybrid SDLC</span>
+          <span class="chip">SAFe / PI Planning</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Delivery</p>
+        <div class="skill-chips">
+          <span class="chip">Sprint Planning & Grooming</span>
+          <span class="chip">Product Backlog Management</span>
+          <span class="chip">Story Point Estimation</span>
+          <span class="chip">Release Planning</span>
+          <span class="chip">MoSCoW Prioritisation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="tab-tech">
+    <div class="skills-grid">
+      <div class="fade-up">
+        <p class="skill-group-title">Data & Database</p>
+        <div class="skill-chips">
+          <span class="chip">SQL (Adv. Queries, Joins, Subqueries)</span>
+          <span class="chip">Data Mapping</span>
+          <span class="chip">Entity-Relationship (ERD)</span>
+          <span class="chip">Data Flow Diagrams (DFD)</span>
+          <span class="chip">Database Schema Design</span>
+          <span class="chip">Power BI / Dashboard Analytics</span>
+          <span class="chip">MS Excel (Advanced)</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Design & Integration</p>
+        <div class="skill-chips">
+          <span class="chip">REST API Documentation</span>
+          <span class="chip">System Integration Specs</span>
+          <span class="chip">Wireframing (Figma)</span>
+          <span class="chip">Visio / Draw.io</span>
+          <span class="chip">Mockup & Prototype Design</span>
+          <span class="chip">Postman (API Testing)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="tab-domain">
+    <div class="skills-grid">
+      <div class="fade-up">
+        <p class="skill-group-title">Industry Domains</p>
+        <div class="skill-chips">
+          <span class="chip">AI / ML Product Engineering</span>
+          <span class="chip">e-Governance Portals</span>
+          <span class="chip">Healthcare IT (LIMS / EHR)</span>
+          <span class="chip">Life Sciences</span>
+          <span class="chip">FinTech / BFSI</span>
+          <span class="chip">EdTech / CMS Platforms</span>
+          <span class="chip">E-Commerce / Retail Tech</span>
+          <span class="chip">ERP & CRM Systems</span>
+          <span class="chip">SaaS / Cloud Products</span>
+          <span class="chip">IoT & Embedded Systems</span>
+          <span class="chip">Android & iOS Mobile Apps</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Compliance Standards</p>
+        <div class="skill-chips">
+          <span class="chip">21 CFR Part 11</span>
+          <span class="chip">GAMP 5</span>
+          <span class="chip">Audit Trail Management</span>
+          <span class="chip">Electronic Records / Signatures</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="tab-qa">
+    <div class="skills-grid">
+      <div class="fade-up">
+        <p class="skill-group-title">QA & Testing</p>
+        <div class="skill-chips">
+          <span class="chip">UAT Planning & Execution</span>
+          <span class="chip">Requirements Traceability Matrix (RTM)</span>
+          <span class="chip">Test Case Design</span>
+          <span class="chip">Functional & Regression Testing</span>
+          <span class="chip">Cross-Platform UI/UX Verification</span>
+          <span class="chip">Defect Life Cycle Management</span>
+          <span class="chip">Smoke & Sanity Testing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="tab-tools">
+    <div class="skills-grid">
+      <div class="fade-up">
+        <p class="skill-group-title">Project Management</p>
+        <div class="skill-chips">
+          <span class="chip">JIRA</span>
+          <span class="chip">Confluence</span>
+          <span class="chip">Azure DevOps</span>
+          <span class="chip">Trello</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="skill-group-title">Collaboration & Design</p>
+        <div class="skill-chips">
+          <span class="chip">Miro</span>
+          <span class="chip">Notion</span>
+          <span class="chip">SharePoint</span>
+          <span class="chip">Slack / Microsoft Teams</span>
+          <span class="chip">Google Workspace</span>
+          <span class="chip">Figma</span>
+          <span class="chip">Visio</span>
+          <span class="chip">Postman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <div class="divider"></div>
@@ -655,7 +1343,7 @@
   <div class="edu-cert-grid">
 
     <div class="fade-up">
-      <p class="skill-group-title" style="margin-bottom:20px;">Education</p>
+      <p class="skill-group-title" style="margin-bottom:24px;">Education</p>
       <div class="edu-list">
         <div class="edu-item">
           <div>
@@ -671,23 +1359,16 @@
           </div>
           <span class="edu-year">2021</span>
         </div>
-        <div class="edu-item">
-          <div>
-            <p class="edu-degree">SSC</p>
-            <p class="edu-school">TATA Chem DAV Public School, Mithapur</p>
-          </div>
-          <span class="edu-year">2018</span>
-        </div>
       </div>
     </div>
 
     <div class="fade-up">
-      <p class="skill-group-title" style="margin-bottom:20px;">Certifications</p>
+      <p class="skill-group-title" style="margin-bottom:24px;">Certifications</p>
       <div class="cert-list">
         <div class="cert-item">
           <div>
             <p class="cert-name">Foundations of Project Management</p>
-            <p class="cert-issuer">Google</p>
+            <p class="cert-issuer">Google · Coursera</p>
           </div>
           <span class="cert-year">2024</span>
         </div>
@@ -715,9 +1396,31 @@
         <div class="cert-item">
           <div>
             <p class="cert-name">Academy Cloud Foundations</p>
-            <p class="cert-issuer">AWS</p>
+            <p class="cert-issuer">Amazon Web Services</p>
           </div>
           <span class="cert-year">2023</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="languages-strip fade-up">
+      <p class="skill-group-title">Languages</p>
+      <div class="lang-grid">
+        <div class="lang-item">
+          <span class="lang-name">Gujarati</span>
+          <span class="lang-level">Native</span>
+          <div class="lang-bar"><div class="lang-bar-fill" data-width="100%"></div></div>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Hindi</span>
+          <span class="lang-level">Fluent</span>
+          <div class="lang-bar"><div class="lang-bar-fill" data-width="88%"></div></div>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">English</span>
+          <span class="lang-level">Professional Fluency</span>
+          <div class="lang-bar"><div class="lang-bar-fill" data-width="92%"></div></div>
         </div>
       </div>
     </div>
@@ -732,7 +1435,7 @@
   <div class="resume-box fade-up">
     <div class="resume-icon">📄</div>
     <h2>Full Resume</h2>
-    <p>3 years of BA experience across Healthcare IT and Life Sciences,<br>plus founder context at Clarivex.AI.</p>
+    <p>3+ years of BA experience across AI integration, e-Governance, Healthcare IT and Life Sciences — plus founder context at Clarivex.AI. Updated July 2026.</p>
     <div class="resume-specs">
       <div class="resume-spec">
         <span class="resume-spec-label">Format</span>
@@ -740,15 +1443,18 @@
       </div>
       <div class="resume-spec">
         <span class="resume-spec-label">Pages</span>
-        <span class="resume-spec-val">3</span>
+        <span class="resume-spec-val">2</span>
       </div>
       <div class="resume-spec">
         <span class="resume-spec-label">Updated</span>
-        <span class="resume-spec-val">2026</span>
+        <span class="resume-spec-val">July 2026</span>
+      </div>
+      <div class="resume-spec">
+        <span class="resume-spec-label">Experience</span>
+        <span class="resume-spec-val">3+ Years</span>
       </div>
     </div>
-    <!-- Replace href below with your actual resume PDF path/URL -->
-    <a href="Om_Bharadwa_Business_Analyst_Resume.pdf" class="btn-primary" download>Download PDF</a>
+    <a href="Om_Bharadwa_BA_Resume_2026.pdf" class="btn-primary" download>Download PDF</a>
   </div>
 </section>
 
@@ -763,25 +1469,25 @@
     <div class="contact-info fade-up">
       <p>
         Whether you're a recruiter, hiring manager, or a founder looking to collaborate —
-        I'd love to connect. Open to conversations about BA roles, AI products, and 
-        building things that matter.
+        I'd love to connect. Open to conversations about BA roles, AI product engineering,
+        digital transformation, and building things that matter.
       </p>
       <div class="contact-links">
         <a href="tel:+919265786549" class="contact-link">
           <div class="contact-link-icon">📞</div>
-          +91 92657 86549
+          <span class="contact-link-text">+91 92657 86549</span>
         </a>
         <a href="mailto:ombharadwa1336@gmail.com" class="contact-link">
           <div class="contact-link-icon">✉</div>
-          ombharadwa1336@gmail.com
+          <span class="contact-link-text">ombharadwa1336@gmail.com</span>
         </a>
-        <a href="https://www.linkedin.com/in/om-bharadwa" target="_blank" rel="noopener" class="contact-link">
+        <a href="https://linkedin.com/in/om-bharadwa-084158173" target="_blank" rel="noopener" class="contact-link">
           <div class="contact-link-icon">in</div>
-          linkedin.com/in/ombharadwa/
+          <span class="contact-link-text">linkedin.com/in/om-bharadwa-084158173</span>
         </a>
         <a href="https://clarivex.ai" target="_blank" rel="noopener" class="contact-link">
           <div class="contact-link-icon">↗</div>
-          clarivex.ai
+          <span class="contact-link-text">clarivex.ai</span>
         </a>
       </div>
     </div>
@@ -803,7 +1509,7 @@
         <label class="form-label">Message</label>
         <textarea class="form-textarea" placeholder="Tell me what you have in mind..." required></textarea>
       </div>
-      <button type="submit" class="btn-primary" style="cursor:pointer;">Send Message</button>
+      <button type="submit" class="btn-primary" style="cursor:none;">Send Message</button>
     </form>
 
   </div>
@@ -811,39 +1517,249 @@
 
 <!-- FOOTER -->
 <footer>
-  <p class="footer-copy">© 2026 Om Bharadwa · Ahmedabad, India</p>
+  <div class="footer-left">
+    <p class="footer-copy">© 2026 Om Bharadwa · Ahmedabad, India</p>
+    <p class="footer-tagline">Business Analyst · Digital Transformation · AI Product Engineering</p>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:ombharadwa1336@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/om-bharadwa-084158173" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://clarivex.ai" target="_blank" rel="noopener">Clarivex.AI</a>
+    <a href="Om_Bharadwa_BA_Resume_2026.pdf" download>Resume</a>
+  </div>
   <p class="footer-name">Om Bharadwa</p>
 </footer>
 
 <script>
-  // Nav scroll
-  const nav = document.getElementById('main-nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
+/* ═══════════════════════════════════════
+   PRELOADER
+═══════════════════════════════════════ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hidden');
+    document.body.style.overflow = '';
+    startTypewriter();
+    runCounters();
+  }, 1600);
+});
+document.body.style.overflow = 'hidden';
+
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════ */
+const dot  = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx = -100, my = -100, rx = -100, ry = -100;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left  = mx + 'px';
+  dot.style.top   = my + 'px';
+});
+
+(function animateRing() {
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+})();
+
+document.querySelectorAll('a, button, .chip, .tag, .ach-card, .project-card, .contact-link, .skills-tab, .marquee-text').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+/* ═══════════════════════════════════════
+   SCROLL PROGRESS
+═══════════════════════════════════════ */
+const progressBar = document.getElementById('scroll-progress');
+const btt = document.getElementById('back-to-top');
+const navEl = document.getElementById('main-nav');
+
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  progressBar.style.width = pct + '%';
+  navEl.classList.toggle('scrolled', window.scrollY > 60);
+  btt.classList.toggle('visible', window.scrollY > 600);
+  // subtle parallax on hero grid
+  const grid = document.getElementById('hero-grid');
+  if (grid) grid.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+}, { passive: true });
+
+/* ═══════════════════════════════════════
+   ACTIVE NAV ON SCROLL
+═══════════════════════════════════════ */
+const sections    = document.querySelectorAll('section[id]');
+const navAnchors  = document.querySelectorAll('.nav-links a');
+const sectionObs  = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navAnchors.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
   });
+}, { rootMargin: '-35% 0px -50% 0px' });
+sections.forEach(s => sectionObs.observe(s));
 
-  // Fade-up observer
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+/* ═══════════════════════════════════════
+   FADE UP
+═══════════════════════════════════════ */
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = (i * 0.06) + 's';
+      e.target.classList.add('visible');
+      fadeObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07 });
+document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
 
-  // Contact form
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('button[type="submit"]');
-    btn.textContent = 'Message Sent ✓';
-    btn.style.background = '#2A5C3F';
-    btn.style.color = '#A8D5B8';
-    setTimeout(() => {
-      btn.textContent = 'Send Message';
-      btn.style.background = '';
-      btn.style.color = '';
-      e.target.reset();
-    }, 3000);
+/* ═══════════════════════════════════════
+   ANIMATED COUNTERS (hero)
+═══════════════════════════════════════ */
+function runCounters() {
+  document.querySelectorAll('.hero-stat-num[data-target]').forEach(el => {
+    const target = +el.getAttribute('data-target');
+    const suffix = el.getAttribute('data-suffix') || '';
+    const dur = 1600, step = target / (dur / 16);
+    let cur = 0;
+    const tick = () => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur) + suffix;
+      if (cur < target) requestAnimationFrame(tick);
+    };
+    tick();
+  });
+}
+
+/* ═══════════════════════════════════════
+   ACHIEVEMENT CARD COUNTERS
+═══════════════════════════════════════ */
+const achObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target.querySelector('.ach-num[data-counter]');
+      if (el && !el.classList.contains('counted')) {
+        el.classList.add('counted');
+        const target = +el.getAttribute('data-counter');
+        const suffix = el.getAttribute('data-suffix') || '';
+        const dur = 1200, step = target / (dur / 16);
+        let cur = 0;
+        const tick = () => {
+          cur = Math.min(cur + step, target);
+          el.textContent = Math.floor(cur) + suffix;
+          if (cur < target) requestAnimationFrame(tick);
+        };
+        tick();
+      }
+      achObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.25 });
+document.querySelectorAll('.ach-card').forEach(c => achObs.observe(c));
+
+/* ═══════════════════════════════════════
+   TYPEWRITER
+═══════════════════════════════════════ */
+const phrases = [
+  'Business Analyst · Digital Transformation',
+  'AI Product Engineering',
+  'e-Governance & Enterprise Systems',
+  'Life Sciences & Healthcare IT',
+  'Founder · Clarivex.AI'
+];
+let pi = 0, ci = 0, deleting = false;
+const tw = document.getElementById('typewriter');
+function startTypewriter() {
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      tw.textContent = phrase.slice(0, ++ci);
+      if (ci === phrase.length) { deleting = true; setTimeout(type, 2000); return; }
+    } else {
+      tw.textContent = phrase.slice(0, --ci);
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(type, deleting ? 32 : 60);
   }
+  type();
+}
+
+/* ═══════════════════════════════════════
+   HAMBURGER MENU
+═══════════════════════════════════════ */
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ═══════════════════════════════════════
+   SKILLS TAB SWITCHER
+═══════════════════════════════════════ */
+document.querySelectorAll('.skills-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.skills-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.skills-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const panel = document.getElementById('tab-' + tab.dataset.tab);
+    panel.classList.add('active');
+    panel.querySelectorAll('.fade-up').forEach((el, i) => {
+      el.classList.remove('visible');
+      setTimeout(() => { el.style.transitionDelay = (i * 0.07) + 's'; el.classList.add('visible'); }, 40);
+    });
+  });
+});
+
+/* ═══════════════════════════════════════
+   LANGUAGE BARS
+═══════════════════════════════════════ */
+const langObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.lang-bar-fill').forEach(fill => {
+        fill.style.width = fill.getAttribute('data-width');
+      });
+      langObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.languages-strip').forEach(el => langObs.observe(el));
+
+/* ═══════════════════════════════════════
+   CONTACT FORM
+═══════════════════════════════════════ */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const orig = btn.textContent;
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.disabled = false;
+    e.target.reset();
+    showToast('Message sent — I\'ll be in touch soon.');
+  }, 900);
+}
 </script>
 </body>
 </html>
