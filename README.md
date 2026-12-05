@@ -97,5 +97,16 @@ projects, skills, achievements and contact details stay in sync automatically.
 
 ## Deployment
 
-`npm run build` emits a fully static `dist/` folder — deploy to Vercel, Netlify,
-GitHub Pages or any static host. The resume PDF is served from `public/`.
+Pushes to `main` deploy automatically to GitHub Pages via
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which type-checks,
+builds, and publishes `dist/`.
+
+**Live site:** https://ombharadwa.github.io/Om-bharadwa-Business-analyst-resume-/
+
+Because Pages serves project sites from a subpath, `vite.config.ts` sets
+`base: '/Om-bharadwa-Business-analyst-resume-/'` for production builds only — `npm run dev`
+and `npm run preview` still serve from `/`. Override with the `VITE_BASE` env var if you
+deploy elsewhere (e.g. `VITE_BASE=/ npm run build` for a root-domain host).
+
+The resume PDF lives in `public/` and is referenced through `resumeHref` in
+`src/data/resume.ts`, so it resolves correctly under any base path.
