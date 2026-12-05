@@ -97,16 +97,25 @@ projects, skills, achievements and contact details stay in sync automatically.
 
 ## Deployment
 
-Pushes to `main` deploy automatically to GitHub Pages via
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which type-checks,
-builds, and publishes `dist/`.
+The site deploys to two hosts from the same `main` branch:
 
-**Live site:** https://ombharadwa.github.io/Om-bharadwa-Business-analyst-resume-/
+| Host | URL | Base path |
+| --- | --- | --- |
+| Vercel | https://om-bharadwa-business-analyst-resume.vercel.app | `/` |
+| GitHub Pages | https://ombharadwa.github.io/Om-bharadwa-Business-analyst-resume-/ | `/<repo>/` |
 
-Because Pages serves project sites from a subpath, `vite.config.ts` sets
-`base: '/Om-bharadwa-Business-analyst-resume-/'` for production builds only — `npm run dev`
-and `npm run preview` still serve from `/`. Override with the `VITE_BASE` env var if you
-deploy elsewhere (e.g. `VITE_BASE=/ npm run build` for a root-domain host).
+**Vercel** — the project is linked to this GitHub repo, so every push to `main` deploys
+automatically. [`vercel.json`](vercel.json) pins the Vite framework preset, `dist` output
+directory, SPA rewrites, and immutable caching for hashed assets.
+
+**GitHub Pages** — [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+type-checks, builds, and publishes `dist/` on every push to `main`.
+
+Because Pages serves project sites from a subpath while Vercel serves from the domain
+root, `vite.config.ts` applies the repo prefix only when `VERCEL` is unset. Vercel sets
+that env var during its build, so both hosts share one config with no per-host overrides.
+Set `VITE_BASE` to force a specific base (e.g. `VITE_BASE=/ npm run build` for a
+root-domain host).
 
 The resume PDF lives in `public/` and is referenced through `resumeHref` in
 `src/data/resume.ts`, so it resolves correctly under any base path.
